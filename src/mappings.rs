@@ -33,6 +33,7 @@ pub enum Kind {
     D15,
     TS115,
     STREONOR_S15,
+    ANKOSD,
     GK150K_V3,
 }
 
@@ -46,6 +47,7 @@ pub const SF_STC_VID: u16 = 0x1500;
 pub const TMICE_VID: u16 = 0x0500;
 pub const WOMIER_VID: u16 = 0x0600;
 pub const MONSTARGEAR_VID: u16 = 0x0400;
+pub const ANKO_VID: u16 = 0x0100;
 // upHere / HotSpot shared VID block (0x1200:0x201x); Mad Dog GK150K v3 "STREAM PANEL" (HOTSPOTEKUSB HID DEMO)
 pub const UPHERE_VID: u16 = 0x1200;
 
@@ -68,6 +70,7 @@ pub const RMV01_PID: u16 = 0x1001;
 pub const SF_STC_PID: u16 = 0x3003;
 pub const EXIBEL_XF_A3503A_PID: u16 = 0x3004;
 pub const STREONOR_S15_PID: u16 = 0x3005;
+pub const ANKO_SD_PID: u16 = 0x1008;
 pub const TMICESC_PID: u16 = 0x1001;
 
 pub const D15_PID: u16 = 0x1000;
@@ -98,9 +101,10 @@ pub const STREONOR_S15_QUERY: DeviceQuery =
 pub const TMICESC_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, TMICE_VID, TMICESC_PID);
 pub const D15_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, WOMIER_VID, D15_PID);
 pub const TS115_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, MONSTARGEAR_VID, TS115_PID);
+pub const ANKO_SD_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, ANKO_VID, ANKO_SD_PID);
 pub const GK150K_V3_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, UPHERE_VID, GK150K_V3_PID);
 
-pub const QUERIES: [DeviceQuery; 19] = [
+pub const QUERIES: [DeviceQuery; 20] = [
     HSV293S_QUERY,
     HSV293SV3_QUERY,
     HSV293SV3_1005_QUERY,
@@ -119,6 +123,7 @@ pub const QUERIES: [DeviceQuery; 19] = [
     TMICESC_QUERY,
     D15_QUERY,
     TS115_QUERY,
+    ANKO_SD_QUERY,
     GK150K_V3_QUERY,
 ];
 
@@ -208,6 +213,11 @@ impl Kind {
                 _ => None,
             },
 
+            ANKO_VID => match pid {
+                ANKO_SD_PID => Some(Kind::ANKOSD),
+                _ => None,
+            },
+
             UPHERE_VID => match pid {
                 GK150K_V3_PID => Some(Kind::GK150K_V3),
                 _ => None,
@@ -225,6 +235,7 @@ impl Kind {
             Self::MSDONE_1005 => 3,
             Self::AKP153E_REV2 | Self::AKP153R_REV2 => 3,
             Self::SFSTC | Self::STREONOR_S15 => 3,
+            Self::ANKOSD => 3,
             Self::EXIBEL_XF_A3503A => 3,
             Self::GK150K_V3 => 3,
             _ => 1,
@@ -253,6 +264,7 @@ impl Kind {
             Self::TMICESC => "TMICE Stream Controller",
             Self::D15 => "Womier D15",
             Self::TS115 => "Monstargear MonstarDeck TS115",
+            Self::ANKOSD => "Kmart Anko Shortcut Dock",
             Self::GK150K_V3 => "Mad Dog GK150K (v3)",
         }
         .to_string()
@@ -279,6 +291,7 @@ impl Kind {
             Self::AKP153E_REV2 | Self::AKP153R_REV2 => unreachable!(),
             Self::SFSTC => unreachable!(),
             Self::STREONOR_S15 => unreachable!(),
+            Self::ANKOSD => unreachable!(),
             Self::EXIBEL_XF_A3503A => unreachable!(),
             Self::GK150K_V3 => unreachable!(),
         }
