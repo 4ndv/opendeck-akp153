@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.12.0] - 2026-12-18
+
+### 🚀 Features
+
+- *(device)* Add mapping for MadDog GK150K v3 (#57)
+- *(device)* Add support for Exibel XF-A3503A (#58)
+- *(device)* Add support for Anko Shortcut Dock (#59)
+
+### 💼 Other
+
+- *(just)* Fix permissions and add caching for cargo-zigbuild
+- *(deps)* Bump mirajazz to v0.18.0
+- *(deps)* Bump other dependencies, migrate to openaction v2
+
+### ⚙️ Miscellaneous Tasks
+
+- Typo
+- A bit more logging
+
 ## [0.11.1] - 2026-08-10
 
 ### 🚀 Features
