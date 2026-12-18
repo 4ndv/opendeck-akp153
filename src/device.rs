@@ -261,6 +261,8 @@ pub async fn handle_set_image(
             }
         }
         (Some(position), None) => {
+            log::info!("Clearing image for button {}", position);
+
             device
                 .clear_button_image(opendeck_to_device(position))
                 .await?;
@@ -270,6 +272,8 @@ pub async fn handle_set_image(
             }
         }
         (None, None) => {
+            log::info!("Clearing whole screen");
+
             device.clear_all_button_images().await?;
             device.flush().await?;
         }
