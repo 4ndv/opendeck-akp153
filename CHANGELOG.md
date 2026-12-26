@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.12.1] - 2026-12-26
+
+### 🚀 Features
+
+- *(device)* Add support for MadDog GK150KN Neo (#62)
+
 ## [0.12.0] - 2026-12-18
 
 ### 🚀 Features
