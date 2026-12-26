@@ -35,6 +35,7 @@ pub enum Kind {
     STREONOR_S15,
     ANKOSD,
     GK150K_V3,
+    GK150KN,
 }
 
 pub const AJAZZ_VID: u16 = 0x0300;
@@ -79,6 +80,8 @@ pub const TS115_PID: u16 = 0x1000;
 
 pub const GK150K_V3_PID: u16 = 0x2014;
 
+pub const GK150KN_PID: u16 = 0x2026;
+
 // Map all queries to usage page 65440 and usage id 1 for now
 pub const HSV293S_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, MIRABOX_VID, HSV293S_PID);
 pub const HSV293SV3_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, MIRABOX_2_VID, HSV293SV3_PID);
@@ -103,8 +106,9 @@ pub const D15_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, WOMIER_VID, D15_PI
 pub const TS115_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, MONSTARGEAR_VID, TS115_PID);
 pub const ANKO_SD_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, ANKO_VID, ANKO_SD_PID);
 pub const GK150K_V3_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, UPHERE_VID, GK150K_V3_PID);
+pub const GK150KN_QUERY: DeviceQuery = DeviceQuery::new(65440, 1, UPHERE_VID, GK150KN_PID);
 
-pub const QUERIES: [DeviceQuery; 20] = [
+pub const QUERIES: [DeviceQuery; 21] = [
     HSV293S_QUERY,
     HSV293SV3_QUERY,
     HSV293SV3_1005_QUERY,
@@ -125,6 +129,7 @@ pub const QUERIES: [DeviceQuery; 20] = [
     TS115_QUERY,
     ANKO_SD_QUERY,
     GK150K_V3_QUERY,
+    GK150KN_QUERY,
 ];
 
 /// Returns correct image format for device kind and key
@@ -220,6 +225,7 @@ impl Kind {
 
             UPHERE_VID => match pid {
                 GK150K_V3_PID => Some(Kind::GK150K_V3),
+                GK150KN_PID => Some(Kind::GK150KN),
                 _ => None,
             },
 
@@ -238,6 +244,7 @@ impl Kind {
             Self::ANKOSD => 3,
             Self::EXIBEL_XF_A3503A => 3,
             Self::GK150K_V3 => 3,
+            Self::GK150KN => 3,
             _ => 1,
         }
     }
@@ -266,6 +273,7 @@ impl Kind {
             Self::TS115 => "Monstargear MonstarDeck TS115",
             Self::ANKOSD => "Kmart Anko Shortcut Dock",
             Self::GK150K_V3 => "Mad Dog GK150K (v3)",
+            Self::GK150KN => "Mad Dog GK150KN Neo",
         }
         .to_string()
     }
@@ -294,6 +302,7 @@ impl Kind {
             Self::ANKOSD => unreachable!(),
             Self::EXIBEL_XF_A3503A => unreachable!(),
             Self::GK150K_V3 => unreachable!(),
+            Self::GK150KN => unreachable!(),
         }
         .to_string()
     }

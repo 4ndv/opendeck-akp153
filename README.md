@@ -29,6 +29,7 @@ Requires OpenDeck 2.5.0 or newer
 - Streonor Stream Controller Standard S15 (1500:3005)
 - Kmart Anko Shortcut Dock (0100:1008)
 - Maddog GK150K v3 / Stream Panel (1200:2014)
+- Maddog GK150KN Neo (1200:2026)
 
 ## Platform support
 
